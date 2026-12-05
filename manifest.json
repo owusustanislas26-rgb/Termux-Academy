@@ -1,6 +1,6 @@
 {
   "name": "Termux Academy",
-  "short_name": "Termux Academy",
+  "short_name": "Termux",
   "description": "Apprends Termux, Linux, Python et la cybersécurité.",
   "lang": "fr",
   "start_url": "./",
@@ -8,5 +8,13 @@
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#080d16",
-  "theme_color": "#080d16"
+  "theme_color": "#080d16",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
 }
