@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d16">
+  <meta name="description" content="Espace étudiant de Termux Academy">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <title>Espace étudiant | Termux Academy</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: #080d16;
+      color: #e5e7eb;
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+    }
+
+    header {
+      padding: 18px 6%;
+      background: #0d1522;
+      border-bottom: 1px solid #1e3442;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .logo {
+      color: #39e58c;
+      font-weight: bold;
+      font-size: 19px;
+    }
+
+    header a {
+      color: #39e58c;
+      text-decoration: none;
+    }
+
+    main {
+      padding: 42px 7%;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .welcome {
+      padding: 30px 24px;
+      border: 1px solid #285c49;
+      border-radius: 14px;
+      background: radial-gradient(circle at top left, #12372d, #101a28 70%);
+      margin-bottom: 32px;
+    }
+
+    .tag {
+      color: #39e58c;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    h1 {
+      font-size: clamp(28px, 6vw, 42px);
+      margin: 10px 0;
+    }
+
+    p {
+      color: #aab8c8;
+    }
+
+    h2 {
+      color: #39e58c;
+      margin: 28px 0 18px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .course {
+      background: #101a28;
+      border: 1px solid #203344;
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .emoji {
+      font-size: 28px;
+    }
+
+    h3 {
+      color: #39e58c;
+      margin: 9px 0;
+    }
+
+    .status {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 5px 9px;
+      border: 1px solid #285c49;
+      border-radius: 20px;
+      color: #9de9bd;
+      font-size: 12px;
+    }
+
+    .notice {
+      margin-top: 28px;
+      padding: 16px;
+      border-left: 3px solid #39e58c;
+      background: #101a28;
+      border-radius: 6px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 22px;
+      color: #718096;
+      border-top: 1px solid #203344;
+      font-size: 13px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">&gt; TERMUX ACADEMY</div>
+    <a href="./index.html">← Retour à l'accueil</a>
+  </header>
+
+  <main>
+
+    <section class="welcome">
+      <div class="tag">ESPACE ÉTUDIANT</div>
+
+      <h1>
+        Bienvenue dans ton espace d'apprentissage.
+      </h1>
+
+      <p>
+        Choisis un domaine et avance progressivement,
+        des bases jusqu'aux projets pratiques.
+      </p>
+    </section>
+
+    <h2>Mes formations</h2>
+
+    <section class="grid">
+
+      <article class="course">
+        <div class="emoji">⌨️</div>
+        <h3>Termux & Linux</h3>
+        <p>Découvre le terminal Android, les commandes Linux et les outils essentiels.</p>
+        <span class="status">Parcours à construire</span>
+      </article>
+
+      <article class="course">
+        <div class="emoji">🐍</div>
+        <h3>Python</h3>
+        <p>Apprends les variables, conditions, boucles, fonctions et projets Python.</p>
+        <span class="status">Parcours à construire</span>
+      </article>
+
+      <article class="course">
+        <div class="emoji">🌐</div>
+        <h3>Développement Web</h3>
+        <p>Crée des pages et applications avec HTML, CSS et JavaScript.</p>
+        <span class="status">Parcours à construire</span>
+      </article>
+
+      <article class="course">
+        <div class="emoji">🛡️</div>
+        <h3>Cybersécurité</h3>
+        <p>Comprends les principes de sécurité et les bonnes pratiques légales.</p>
+        <span class="status">Parcours à construire</span>
+      </article>
+
+      <article class="course">
+        <div class="emoji">🤖</div>
+        <h3>Intelligence artificielle</h3>
+        <p>Découvre les concepts de l'IA et les outils intelligents.</p>
+        <span class="status">Parcours à construire</span>
+      </article>
+
+      <article class="course">
+        <div class="emoji">⚙️</div>
+        <h3>Automatisation</h3>
+        <p>Automatise des tâches simples et développe tes propres outils.</p>
+        <span class="status">Parcours à construire</span>
+      </article>
+
+    </section>
+
+    <div class="notice">
+      <strong>À savoir :</strong>
+      Cet espace est la première structure de ton tableau de bord.
+      Les leçons, exercices, quiz et le suivi de progression
+      seront ajoutés progressivement.
+    </div>
+
+  </main>
+
+  <footer>
+    © 2026 Termux Academy — Learn • Code • Master
+  </footer>
+
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./service-worker.js");
+      });
+    }
+  </script>
+
+</body>
+</html>
