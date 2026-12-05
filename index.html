@@ -1,0 +1,282 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d16">
+  <meta name="description" content="Termux Academy : apprends Termux, Linux, Python et la cybersécurité.">
+  <title>Termux Academy | Learn • Code • Master</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #080d16;
+      color: #e5e7eb;
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+    }
+
+    header {
+      background: #0d1522;
+      border-bottom: 1px solid #1e3442;
+      padding: 18px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .logo {
+      color: #39e58c;
+      font-size: 21px;
+      font-weight: bold;
+    }
+
+    nav {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: #aab8c8;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    nav a:hover {
+      color: #39e58c;
+    }
+
+    .hero {
+      padding: 75px 7%;
+      text-align: center;
+      background: radial-gradient(
+        circle at top,
+        #12372d,
+        #080d16 65%
+      );
+    }
+
+    .terminal {
+      display: inline-block;
+      color: #39e58c;
+      border: 1px solid #285c49;
+      padding: 7px 15px;
+      border-radius: 30px;
+      font-size: 13px;
+      margin-bottom: 25px;
+    }
+
+    h1 {
+      font-size: clamp(32px, 7vw, 55px);
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+
+    h1 span {
+      color: #39e58c;
+    }
+
+    .hero p {
+      color: #aab8c8;
+      max-width: 620px;
+      margin: 0 auto 30px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: #39e58c;
+      color: #08130e;
+      padding: 13px 24px;
+      border-radius: 7px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .section {
+      padding: 55px 7%;
+    }
+
+    .section h2 {
+      text-align: center;
+      color: #39e58c;
+      margin-bottom: 30px;
+      font-size: 27px;
+    }
+
+    .courses {
+      display: grid;
+      grid-template-columns:
+        repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
+
+    .course {
+      background: #101a28;
+      border: 1px solid #203344;
+      border-radius: 12px;
+      padding: 22px;
+    }
+
+    .course .icon {
+      font-size: 30px;
+    }
+
+    .course h3 {
+      color: #39e58c;
+      margin: 12px 0;
+    }
+
+    .course p {
+      color: #aab8c8;
+      font-size: 14px;
+    }
+
+    .about {
+      text-align: center;
+      color: #aab8c8;
+      max-width: 700px;
+      margin: auto;
+    }
+
+    footer {
+      padding: 25px;
+      text-align: center;
+      background: #0d1522;
+      color: #718096;
+      border-top: 1px solid #203344;
+      font-size: 13px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">>&nbsp; TERMUX ACADEMY</div>
+
+    <nav>
+      <a href="#accueil">Accueil</a>
+      <a href="#formations">Formations</a>
+      <a href="#apropos">À propos</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="accueil">
+
+      <div class="terminal">
+        ● SYSTEM ONLINE — VERSION 1.0
+      </div>
+
+      <h1>
+        Apprends.<br>
+        Code.<br>
+        <span>Maîtrise.</span>
+      </h1>
+
+      <p>
+        Découvre le monde de Termux, Linux,
+        Python, de l'automatisation et de la
+        cybersécurité grâce à une formation
+        progressive et interactive.
+      </p>
+
+      <a href="#formations" class="btn">
+        COMMENCER MA FORMATION →
+      </a>
+
+    </section>
+
+    <section class="section" id="formations">
+
+      <h2>Nos formations</h2>
+
+      <div class="courses">
+
+        <article class="course">
+          <div class="icon">⌨️</div>
+          <h3>Termux & Linux</h3>
+          <p>
+            Découvre le terminal et maîtrise
+            les commandes essentielles.
+          </p>
+        </article>
+
+        <article class="course">
+          <div class="icon">🐍</div>
+          <h3>Python</h3>
+          <p>
+            Apprends la programmation et
+            développe tes propres projets.
+          </p>
+        </article>
+
+        <article class="course">
+          <div class="icon">🌐</div>
+          <h3>Développement Web</h3>
+          <p>
+            Construis des sites web et des
+            applications modernes.
+          </p>
+        </article>
+
+        <article class="course">
+          <div class="icon">🛡️</div>
+          <h3>Cybersécurité</h3>
+          <p>
+            Apprends les fondamentaux de
+            la sécurité informatique.
+          </p>
+        </article>
+
+        <article class="course">
+          <div class="icon">🤖</div>
+          <h3>Intelligence artificielle</h3>
+          <p>
+            Découvre Python et les outils
+            d'intelligence artificielle.
+          </p>
+        </article>
+
+        <article class="course">
+          <div class="icon">⚙️</div>
+          <h3>Automatisation</h3>
+          <p>
+            Automatise les tâches et crée
+            des outils intelligents.
+          </p>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="section" id="apropos">
+      <h2>Notre mission</h2>
+
+      <p class="about">
+        Termux Academy est une plateforme
+        éducative destinée à rendre
+        l'informatique accessible à tous.
+        Apprends à ton rythme, pratique
+        et transforme tes connaissances
+        en véritables compétences.
+      </p>
+    </section>
+
+  </main>
+
+  <footer>
+    © 2026 Termux Academy — Learn • Code • Master
+  </footer>
+
+</body>
+</html>
