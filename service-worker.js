@@ -1,4 +1,4 @@
-const CACHE_NAME = "termux-academy-v3";
+const CACHE_NAME = "termux-academy-v4";
 
 const FILES_TO_CACHE = [
   "./",
