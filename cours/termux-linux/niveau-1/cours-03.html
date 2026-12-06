@@ -1,1 +1,388 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cours 03 - Les commandes Linux essentielles</title>
 
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 20px;
+  background: #07110c;
+  color: #e5f5e9;
+  font-family: Arial, sans-serif;
+  line-height: 1.8;
+}
+
+header {
+  text-align: center;
+  padding: 25px 15px;
+  background: #10251a;
+  border: 1px solid #1c7541;
+  border-radius: 14px;
+}
+
+h1, h2 { color: #38e878; }
+
+section {
+  max-width: 850px;
+  margin: 20px auto;
+  padding: 20px;
+  background: #102018;
+  border: 1px solid #244b34;
+  border-radius: 12px;
+}
+
+code {
+  color: #63f59a;
+  background: #06130b;
+  padding: 3px 6px;
+  border-radius: 5px;
+}
+
+.command {
+  display: block;
+  padding: 12px;
+  margin: 12px 0;
+  background: #06130b;
+  border-left: 4px solid #38e878;
+  border-radius: 6px;
+  overflow-wrap: anywhere;
+}
+
+.important { color: #ffd166; }
+
+a { color: #63f59a; }
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>TERMUX ACADEMY</h1>
+<p>Formation Termux & Linux</p>
+<h2>Cours 03 : Les commandes Linux essentielles</h2>
+<p>Niveau 1 — Débutant</p>
+</header>
+
+<section>
+<h2>1. Objectifs du cours</h2>
+
+<p>À la fin de cette leçon, tu seras capable de :</p>
+
+<ul>
+<li>Comprendre le rôle des commandes Linux.</li>
+<li>Afficher ton emplacement dans le terminal.</li>
+<li>Afficher le contenu d'un dossier.</li>
+<li>Te déplacer entre les dossiers.</li>
+<li>Créer des fichiers et des dossiers.</li>
+<li>Copier, déplacer et supprimer des fichiers.</li>
+<li>Lire le contenu d'un fichier.</li>
+</ul>
+</section>
+
+<section>
+<h2>2. Qu'est-ce qu'une commande Linux ?</h2>
+
+<p>Une commande Linux est une instruction que tu écris dans un terminal pour demander au système d'effectuer une opération.</p>
+
+<p>Par exemple, tu peux demander au terminal d'afficher les fichiers, de créer un dossier ou de connaître ton emplacement actuel.</p>
+
+<p>Dans Termux, tu peux utiliser de nombreuses commandes Linux directement sur ton téléphone Android.</p>
+
+<p class="important">Attention : les commandes doivent être écrites correctement. Une petite erreur peut empêcher leur exécution.</p>
+</section>
+
+<section>
+<h2>3. La commande pwd</h2>
+
+<p>La commande <code>pwd</code> signifie Print Working Directory.</p>
+
+<p>Elle permet d'afficher le chemin du dossier dans lequel tu te trouves actuellement.</p>
+
+<code class="command">pwd</code>
+
+<p>Exemple de résultat possible :</p>
+
+<code class="command">/data/data/com.termux/files/home</code>
+
+<p>Cette information te permet de savoir où tu travailles dans ton terminal.</p>
+</section>
+
+<section>
+<h2>4. La commande ls</h2>
+
+<p>La commande <code>ls</code> permet d'afficher les fichiers et dossiers présents dans ton emplacement actuel.</p>
+
+<code class="command">ls</code>
+
+<p>Pour obtenir davantage de détails, utilise :</p>
+
+<code class="command">ls -l</code>
+
+<p>Pour afficher également les fichiers cachés :</p>
+
+<code class="command">ls -a</code>
+
+<p>Les fichiers cachés sont généralement précédés d'un point dans leur nom.</p>
+</section>
+
+<section>
+<h2>5. La commande cd</h2>
+
+<p>La commande <code>cd</code> signifie Change Directory.</p>
+
+<p>Elle permet de changer de dossier.</p>
+
+<p>Pour entrer dans un dossier appelé Documents :</p>
+
+<code class="command">cd Documents</code>
+
+<p>Pour revenir au dossier précédent :</p>
+
+<code class="command">cd ..</code>
+
+<p>Pour revenir directement au dossier personnel :</p>
+
+<code class="command">cd</code>
+
+<p class="important">Le dossier indiqué doit exister pour que le déplacement fonctionne.</p>
+</section>
+
+<section>
+<h2>6. La commande mkdir</h2>
+
+<p>La commande <code>mkdir</code> signifie Make Directory.</p>
+
+<p>Elle sert à créer un nouveau dossier.</p>
+
+<p>Exemple :</p>
+
+<code class="command">mkdir MonProjet</code>
+
+<p>Pour créer plusieurs dossiers en même temps :</p>
+
+<code class="command">mkdir Photos Documents Projets</code>
+
+<p>Tu peux ensuite utiliser <code>ls</code> pour vérifier leur création.</p>
+</section>
+
+<section>
+<h2>7. La commande touch</h2>
+
+<p>La commande <code>touch</code> permet de créer un fichier vide lorsqu'il n'existe pas.</p>
+
+<p>Exemple :</p>
+
+<code class="command">touch notes.txt</code>
+
+<p>Pour créer un fichier Python :</p>
+
+<code class="command">touch programme.py</code>
+
+<p>La commande ne remplace pas le contenu d'un fichier existant : elle met notamment à jour sa date de modification.</p>
+</section>
+
+<section>
+<h2>8. La commande cp</h2>
+
+<p>La commande <code>cp</code> permet de copier un fichier ou un dossier.</p>
+
+<p>Exemple : copier un fichier :</p>
+
+<code class="command">cp notes.txt copie.txt</code>
+
+<p>Pour copier un fichier dans un dossier :</p>
+
+<code class="command">cp notes.txt Documents/</code>
+
+<p>Pour copier un dossier avec son contenu :</p>
+
+<code class="command">cp -r MonProjet CopieProjet</code>
+</section>
+
+<section>
+<h2>9. La commande mv</h2>
+
+<p>La commande <code>mv</code> permet de déplacer ou de renommer un fichier ou un dossier.</p>
+
+<p>Pour renommer un fichier :</p>
+
+<code class="command">mv notes.txt cours.txt</code>
+
+<p>Pour déplacer un fichier dans un dossier :</p>
+
+<code class="command">mv cours.txt Documents/</code>
+
+<p>Vérifie toujours le nom et la destination avant d'exécuter cette commande.</p>
+</section>
+
+<section>
+<h2>10. La commande rm</h2>
+
+<p>La commande <code>rm</code> permet de supprimer un fichier.</p>
+
+<p>Exemple :</p>
+
+<code class="command">rm notes.txt</code>
+
+<p>Pour supprimer un dossier vide :</p>
+
+<code class="command">rmdir MonDossier</code>
+
+<p>La commande <code>rm -r</code> peut supprimer un dossier et tout son contenu.</p>
+
+<p class="important">Attention : la suppression avec rm peut être définitive. Vérifie toujours le chemin avant d'exécuter une commande de suppression. Ne teste pas sur tes fichiers personnels.</p>
+</section>
+
+<section>
+<h2>11. La commande cat</h2>
+
+<p>La commande <code>cat</code> permet d'afficher le contenu d'un fichier texte.</p>
+
+<p>Exemple :</p>
+
+<code class="command">cat notes.txt</code>
+
+<p>Si le fichier contient du texte, celui-ci sera affiché dans le terminal.</p>
+
+<p>Cette commande est utile pour consulter rapidement des fichiers de configuration ou des notes.</p>
+</section>
+
+<section>
+<h2>12. La commande clear</h2>
+
+<p>La commande <code>clear</code> permet de nettoyer l'affichage du terminal.</p>
+
+<code class="command">clear</code>
+
+<p>Elle ne supprime pas les fichiers et ne désinstalle aucun programme. Elle nettoie uniquement l'écran du terminal.</p>
+</section>
+
+<section>
+<h2>13. Tableau récapitulatif des commandes</h2>
+
+<ul>
+<li><code>pwd</code> : afficher le dossier actuel.</li>
+<li><code>ls</code> : afficher les fichiers et dossiers.</li>
+<li><code>cd</code> : changer de dossier.</li>
+<li><code>mkdir</code> : créer un dossier.</li>
+<li><code>touch</code> : créer un fichier vide.</li>
+<li><code>cp</code> : copier un fichier ou dossier.</li>
+<li><code>mv</code> : déplacer ou renommer.</li>
+<li><code>rm</code> : supprimer un fichier.</li>
+<li><code>cat</code> : afficher le contenu d'un fichier.</li>
+<li><code>clear</code> : nettoyer l'écran.</li>
+</ul>
+</section>
+
+<section>
+<h2>14. Exercice pratique</h2>
+
+<p>Ouvre Termux et réalise les opérations suivantes :</p>
+
+<ol>
+<li>Affiche ton emplacement avec <code>pwd</code>.</li>
+<li>Affiche les fichiers avec <code>ls</code>.</li>
+<li>Crée un dossier appelé <code>Academie</code>.</li>
+<li>Entre dans ce dossier avec <code>cd Academie</code>.</li>
+<li>Crée un fichier appelé <code>exercice.txt</code>.</li>
+<li>Vérifie sa présence avec <code>ls</code>.</li>
+<li>Reviens au dossier précédent avec <code>cd ..</code>.</li>
+</ol>
+
+<p>Si toutes les opérations fonctionnent, tu as réussi l'exercice.</p>
+</section>
+
+<section>
+<h2>15. Mini-projet : organiser ses fichiers</h2>
+
+<p>Ton objectif est de créer une petite organisation de travail dans Termux.</p>
+
+<p>Exécute les commandes suivantes une par une :</p>
+
+<code class="command">mkdir TermuxAcademy</code>
+
+<code class="command">cd TermuxAcademy</code>
+
+<code class="command">mkdir Cours Exercices Projets</code>
+
+<code class="command">touch bienvenue.txt</code>
+
+<code class="command">ls</code>
+
+<p>Tu dois obtenir un dossier principal contenant trois sous-dossiers et un fichier texte.</p>
+
+<p>Félicitations ! Tu viens de créer ta première petite organisation de fichiers.</p>
+</section>
+
+<section>
+<h2>16. Quiz de révision</h2>
+
+<ol>
+<li>Quelle commande affiche ton emplacement actuel ?</li>
+<li>Quelle commande affiche les fichiers d'un dossier ?</li>
+<li>Quelle commande permet de changer de dossier ?</li>
+<li>Quelle commande crée un nouveau dossier ?</li>
+<li>Quelle commande crée un fichier vide ?</li>
+<li>Quelle commande permet de copier un fichier ?</li>
+<li>Quelle commande permet de renommer un fichier ?</li>
+<li>Quelle commande permet de lire un fichier texte ?</li>
+<li>Quelle commande nettoie l'écran du terminal ?</li>
+<li>Pourquoi faut-il être prudent avec la commande rm ?</li>
+</ol>
+
+<h3>Correction du quiz</h3>
+
+<ol>
+<li><code>pwd</code>.</li>
+<li><code>ls</code>.</li>
+<li><code>cd</code>.</li>
+<li><code>mkdir</code>.</li>
+<li><code>touch</code>.</li>
+<li><code>cp</code>.</li>
+<li><code>mv</code>.</li>
+<li><code>cat</code>.</li>
+<li><code>clear</code>.</li>
+<li>Parce qu'elle peut supprimer définitivement des fichiers.</li>
+</ol>
+</section>
+
+<section>
+<h2>17. Évaluation finale</h2>
+
+<p>Vérifie les compétences suivantes :</p>
+
+<ul>
+<li>Je sais afficher mon emplacement.</li>
+<li>Je sais afficher les fichiers d'un dossier.</li>
+<li>Je sais entrer dans un dossier et en sortir.</li>
+<li>Je sais créer des fichiers et des dossiers.</li>
+<li>Je sais copier et déplacer des fichiers.</li>
+<li>Je sais lire un fichier texte.</li>
+<li>Je sais utiliser les commandes de manière prudente.</li>
+</ul>
+
+<p><strong>Critère de réussite :</strong> réussir l'exercice pratique et le mini-projet sans erreur majeure.</p>
+</section>
+
+<section>
+<h2>18. Conclusion</h2>
+
+<p>Bravo ! Tu connais maintenant les commandes Linux fondamentales utilisées dans Termux.</p>
+
+<p>Ces commandes constituent une base indispensable pour apprendre la programmation, l'administration Linux et l'automatisation.</p>
+
+<p>Dans le prochain cours, tu apprendras à naviguer plus profondément dans les dossiers et les fichiers.</p>
+
+<p><a href="index.html">Retour aux 10 cours du Niveau 1</a></p>
+
+<p><a href="../../../espace-etudiant.html">Retour à l'espace étudiant</a></p>
+</section>
+
+</body>
+  </html>
+  
