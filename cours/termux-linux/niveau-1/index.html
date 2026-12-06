@@ -297,30 +297,112 @@ cartes.forEach((carte, index) => {
     if (coursTermines.includes(numero)) {
       bouton.textContent = "Terminé ✓";
       bouton.style.background = "#246b42";
+<script>
+const CLE = "termux-academy-niveau-1";
+
+let termines = [];
+
+try {
+  termines = JSON.parse(localStorage.getItem(CLE) || "[]");
+  if (!Array.isArray(termines)) termines = [];
+} catch (e) {
+  termines = [];
+}
+
+const cartes = document.querySelectorAll(".course");
+
+const bloc = document.createElement("section");
+bloc.style.cssText = "max-width:750px;margin:25px auto;padding:20px;background:#102018;border:1px solid #244b34;border-radius:12px;color:white;";
+
+bloc.innerHTML = `
+  <h2>Ma progression</h2>
+  <p id="compteur"></p>
+  <p id="restants"></p>
+  <div style="background:#244b34;height:14px;border-radius:20px;">
+    <div id="barre" style="background:#38e878;height:14px;width:0%;border-radius:20px;"></div>
+  </div>
+  <p id="pourcentage"></p>
+  <h3>Cours terminés</h3>
+  <ul id="liste"></ul>
+`;
+
+document.querySelector("header").after(bloc);
+
+function actualiser() {
+  const nombre = termines.length;
+  const total = cartes.length;
+  const pourcent = Math.round(nombre / total * 100);
+
+  document.getElementById("compteur").textContent =
+    nombre + " cours terminé(s) sur " + total;
+
+  document.getElementById("restants").textContent =
+    (total - nombre) + " cours restant(s)";
+
+  document.getElementById("barre").style.width = pourcent + "%";
+  document.getElementById("pourcentage").textContent =
+    pourcent + " % terminé";
+
+  const liste = document.getElementById("liste");
+  liste.innerHTML = "";
+
+  cartes.forEach((carte, index) => {
+    if (termines.includes(index + 1)) {
+      const li = document.createElement("li");
+      li.textContent = carte.querySelector("h3").textContent;
+      liste.appendChild(li);
+    }
+  });
+
+  if (nombre === 0) {
+    liste.innerHTML = "<li>Aucun cours terminé pour le moment.</li>";
+  }
+}
+
+cartes.forEach((carte, index) => {
+  const numero = index + 1;
+  const statut = carte.querySelector(".locked");
+  const lien = carte.querySelector("a");
+
+  const accessible = numero === 1 || termines.includes(numero - 1);
+
+  if (numero > 1) {
+    if (accessible) {
+      statut.textContent = "Débloqué — Contenu bientôt disponible";
     } else {
-      bouton.textContent = "Marquer comme terminé";
-      bouton.style.background = "#1c7541";
+      statut.textContent = "Verrouillé — Termine le cours précédent";
+      carte.style.opacity = "0.65";
     }
   }
 
-  bouton.addEventListener("click", () => {
-    if (!accessible) return;
+  if (numero === 1) {
+    const bouton = document.createElement("button");
+    bouton.style.cssText = "display:block;margin-top:12px;padding:11px 15px;border:0;border-radius:7px;background:#1c7541;color:white;font-weight:bold;";
 
-    if (coursTermines.includes(numero)) {
-      coursTermines = coursTermines.filter(n => n !== numero);
-    } else {
-      coursTermines.push(numero);
+    function afficherBouton() {
+      bouton.textContent = termines.includes(1)
+        ? "Terminé ✓"
+        : "Marquer comme terminé";
     }
 
-    sauvegarder();
-    location.reload();
-  });
+    afficherBouton();
 
-  carte.appendChild(bouton);
-  actualiserBouton();
+    bouton.addEventListener("click", () => {
+      if (termines.includes(1)) {
+        termines = termines.filter(n => n !== 1);
+      } else {
+        termines.push(1);
+      }
+
+      localStorage.setItem(CLE, JSON.stringify(termines));
+      location.reload();
+    });
+
+    carte.appendChild(bouton);
+  }
 });
 
-actualiserProgression();
+actualiser();
 </script>
 </body>
   </html>
