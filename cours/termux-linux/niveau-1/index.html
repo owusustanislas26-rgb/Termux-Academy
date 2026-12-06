@@ -212,28 +212,6 @@ function actualiserProgression() {
   }
 }
 
-cartes.forEach((carte, index) => {
-  const numero = index + 1;
-  const bouton = document.createElement("button");
-
-  bouton.style.cssText =
-    "display:block;margin-top:12px;padding:11px 15px;border:0;border-radius:7px;background:#1c7541;color:white;font-weight:bold;";
-
-  function actualiserBouton() {
-    if (coursTermines.includes(numero)) {
-      bouton.textContent = "Terminé ✓";
-      bouton.style.background = "#246b42";
-    } else {
-      bouton.textContent = "Marquer comme terminé";
-      bouton.style.background = "#1c7541";
-    }
-  }
-
-  bouton.addEventListener("click", () => {
-    if (coursTermines.includes(numero)) {
-      coursTermines = coursTermines.filter(n => n !== numero);
-
-
 <script>
 const CLE_PROGRESS = "termux-academy-niveau-1";
 
