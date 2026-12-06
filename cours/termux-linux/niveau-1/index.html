@@ -4,15 +4,21 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Termux Academy - Niveau 1</title>
+
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
   padding: 20px;
   background: #07110c;
   color: #e5f5e9;
   font-family: Arial, sans-serif;
+  line-height: 1.7;
 }
+
 header {
   text-align: center;
   padding: 25px 15px;
@@ -20,23 +26,39 @@ header {
   border: 1px solid #1c7541;
   border-radius: 15px;
 }
-h1, h2 { color: #38e878; }
-.intro { color: #b5c8bb; }
+
+h1, h2 {
+  color: #38e878;
+}
+
+.intro {
+  color: #b5c8bb;
+}
+
 .courses {
   max-width: 750px;
   margin: 25px auto;
   display: grid;
   gap: 15px;
 }
+
 .course {
   background: #102018;
   border: 1px solid #244b34;
   border-radius: 12px;
   padding: 18px;
 }
-.course h3 { color: #63f59a; }
-.course p { color: #b5c8bb; }
-.course a, button {
+
+.course h3 {
+  color: #63f59a;
+}
+
+.course p {
+  color: #b5c8bb;
+}
+
+.course a,
+button {
   display: inline-block;
   margin-top: 10px;
   padding: 11px 15px;
@@ -46,19 +68,33 @@ h1, h2 { color: #38e878; }
   border: 0;
   border-radius: 7px;
   font-weight: bold;
+  cursor: pointer;
+  font-size: 14px;
 }
+
+button:hover,
+.course a:hover {
+  background: #269b57;
+}
+
+[hidden] {
+  display: none !important;
+}
+
 .locked {
   display: block;
   margin-top: 10px;
   color: #ffd166;
   font-weight: bold;
 }
-.back {
+
+.unlocked {
   display: block;
-  text-align: center;
+  margin-top: 10px;
   color: #63f59a;
-  margin: 30px auto;
+  font-weight: bold;
 }
+
 #progression {
   max-width: 750px;
   margin: 25px auto;
@@ -67,119 +103,169 @@ h1, h2 { color: #38e878; }
   border: 1px solid #244b34;
   border-radius: 12px;
 }
+
 #fond-barre {
   height: 14px;
   background: #244b34;
   border-radius: 20px;
+  overflow: hidden;
 }
+
 #barre {
   height: 14px;
   width: 0;
   background: #38e878;
   border-radius: 20px;
+  transition: width 0.4s;
+}
+
+.back {
+  display: block;
+  text-align: center;
+  color: #63f59a;
+  margin: 30px auto;
 }
 </style>
 </head>
+
 <body>
 
 <header>
   <h1>TERMUX ACADEMY</h1>
   <h2>Formation Termux & Linux</h2>
   <p>Niveau 1 — Débutant</p>
-  <p class="intro">Les 10 cours fondamentaux pour découvrir Termux et Linux.</p>
+  <p class="intro">
+    Les 10 cours fondamentaux pour découvrir Termux et Linux.
+  </p>
 </header>
 
 <section id="progression">
   <h2>Ma progression</h2>
+
   <p id="compteur">Chargement...</p>
   <p id="restants"></p>
-  <div id="fond-barre"><div id="barre"></div></div>
+
+  <div id="fond-barre">
+    <div id="barre"></div>
+  </div>
+
   <p id="pourcentage"></p>
+
   <h3>Cours terminés</h3>
   <ul id="liste"></ul>
 </section>
 
 <main class="courses">
 
-<div class="course">
-  <h3>Cours 01 : Découverte de Termux et du terminal</h3>
-  <p>Découvrir Termux, Linux et les premières commandes.</p>
-  <a href="cours-01.html">Ouvrir le cours</a>
-  <button id="terminer1">Marquer comme terminé</button>
-</div>
+  <div class="course">
+    <h3>Cours 01 : Découverte de Termux et du terminal</h3>
+    <p>Découvrir Termux, Linux et les premières commandes.</p>
 
-<div class="course">
-  <h3>Cours 02 : Installation et configuration de Termux</h3>
-  <p>Préparer correctement son environnement de travail.</p>
-  <span class="locked" id="statut2">Verrouillé</span>
-</div>
+    <a href="cours-01.html">Ouvrir le cours</a>
 
-<div class="course">
-  <h3>Cours 03 : Les commandes Linux essentielles</h3>
-  <p>Apprendre les principales commandes du terminal.</p>
-  <span class="locked" id="statut3">Verrouillé</span>
-</div>
+    <button id="terminer1">
+      Marquer comme terminé
+    </button>
+  </div>
 
-<div class="course">
-  <h3>Cours 04 : Naviguer dans les dossiers et fichiers</h3>
-  <p>Se déplacer facilement dans l'environnement Termux.</p>
-  <span class="locked" id="statut4">Verrouillé</span>
-</div>
+  <div class="course">
+    <h3>Cours 02 : Installation et configuration de Termux</h3>
+    <p>Préparer correctement son environnement de travail.</p>
 
-<div class="course">
-  <h3>Cours 05 : Créer et gérer des fichiers</h3>
-  <p>Créer, modifier, déplacer et supprimer des fichiers.</p>
-  <span class="locked" id="statut5">Verrouillé</span>
-</div>
+    <span class="locked" id="statut2">
+      Verrouillé — Termine le cours 01
+    </span>
 
-<div class="course">
-  <h3>Cours 06 : Télécharger des fichiers depuis Internet</h3>
-  <p>Découvrir les méthodes de téléchargement.</p>
-  <span class="locked" id="statut6">Verrouillé</span>
-</div>
+    <a href="cours-02.html" id="lien2" hidden>
+      Ouvrir le cours
+    </a>
 
-<div class="course">
-  <h3>Cours 07 : Installer des paquets avec APT</h3>
-  <p>Installer et gérer des outils dans Termux.</p>
-  <span class="locked" id="statut7">Verrouillé</span>
-</div>
+    <button id="terminer2" hidden>
+      Marquer comme terminé
+    </button>
+  </div>
 
-<div class="course">
-  <h3>Cours 08 : Permissions et accès</h3>
-  <p>Comprendre les autorisations et les permissions.</p>
-  <span class="locked" id="statut8">Verrouillé</span>
-</div>
+  <div class="course">
+    <h3>Cours 03 : Les commandes Linux essentielles</h3>
+    <p>Apprendre les principales commandes du terminal.</p>
+    <span class="locked" id="statut3">Verrouillé</span>
+  </div>
 
-<div class="course">
-  <h3>Cours 09 : Découvrir les scripts Bash</h3>
-  <p>Comprendre et écrire ses premières instructions automatisées.</p>
-  <span class="locked" id="statut9">Verrouillé</span>
-</div>
+  <div class="course">
+    <h3>Cours 04 : Naviguer dans les dossiers et fichiers</h3>
+    <p>Se déplacer facilement dans l'environnement Termux.</p>
+    <span class="locked" id="statut4">Verrouillé</span>
+  </div>
 
-<div class="course">
-  <h3>Cours 10 : Premier mini-projet avec Termux</h3>
-  <p>Mettre en pratique les connaissances acquises.</p>
-  <span class="locked" id="statut10">Verrouillé</span>
-</div>
+  <div class="course">
+    <h3>Cours 05 : Créer et gérer des fichiers</h3>
+    <p>Créer, modifier, déplacer et supprimer des fichiers.</p>
+    <span class="locked" id="statut5">Verrouillé</span>
+  </div>
+
+  <div class="course">
+    <h3>Cours 06 : Télécharger des fichiers depuis Internet</h3>
+    <p>Découvrir les méthodes de téléchargement.</p>
+    <span class="locked" id="statut6">Verrouillé</span>
+  </div>
+
+  <div class="course">
+    <h3>Cours 07 : Installer des paquets avec APT</h3>
+    <p>Installer et gérer des outils dans Termux.</p>
+    <span class="locked" id="statut7">Verrouillé</span>
+  </div>
+
+  <div class="course">
+    <h3>Cours 08 : Permissions et accès</h3>
+    <p>Comprendre les autorisations et les permissions.</p>
+    <span class="locked" id="statut8">Verrouillé</span>
+  </div>
+
+  <div class="course">
+    <h3>Cours 09 : Découvrir les scripts Bash</h3>
+    <p>Comprendre et écrire ses premières instructions automatisées.</p>
+    <span class="locked" id="statut9">Verrouillé</span>
+  </div>
+
+  <div class="course">
+    <h3>Cours 10 : Premier mini-projet avec Termux</h3>
+    <p>Mettre en pratique les connaissances acquises.</p>
+    <span class="locked" id="statut10">Verrouillé</span>
+  </div>
 
 </main>
 
-<a class="back" href="../../../espace-etudiant.html">Retour à l'espace étudiant</a>
+<a class="back" href="../../../espace-etudiant.html">
+  Retour à l'espace étudiant
+</a>
 
 <script>
 const CLE = "termux-academy-niveau-1";
+
 let termines = [];
 
 try {
   termines = JSON.parse(localStorage.getItem(CLE) || "[]");
-  if (!Array.isArray(termines)) termines = [];
+
+  if (!Array.isArray(termines)) {
+    termines = [];
+  }
 } catch (e) {
   termines = [];
 }
 
-termines = termines.filter(n => Number.isInteger(n) && n >= 1 && n <= 10);
+termines = [...new Set(
+  termines.filter(n =>
+    Number.isInteger(n) && n >= 1 && n <= 10
+  )
+)];
+
+function sauvegarder() {
+  localStorage.setItem(CLE, JSON.stringify(termines));
+}
 
 function actualiser() {
+
   const nombre = termines.length;
   const pourcent = nombre * 10;
 
@@ -189,7 +275,9 @@ function actualiser() {
   document.getElementById("restants").textContent =
     (10 - nombre) + " cours restant(s)";
 
-  document.getElementById("barre").style.width = pourcent + "%";
+  document.getElementById("barre").style.width =
+    pourcent + "%";
+
   document.getElementById("pourcentage").textContent =
     pourcent + " % terminé";
 
@@ -197,44 +285,94 @@ function actualiser() {
   liste.innerHTML = "";
 
   if (nombre === 0) {
-    liste.innerHTML = "<li>Aucun cours terminé pour le moment.</li>";
+    liste.innerHTML =
+      "<li>Aucun cours terminé pour le moment.</li>";
   } else {
-    termines.sort((a,b) => a-b).forEach(numero => {
+    [...termines].sort((a, b) => a - b).forEach(numero => {
       const li = document.createElement("li");
-      li.textContent = "Cours " + String(numero).padStart(2,"0") + " ✓";
+
+      li.textContent =
+        "Cours " + String(numero).padStart(2, "0") + " ✓";
+
       liste.appendChild(li);
     });
   }
 
-  for (let n = 2; n <= 10; n++) {
-    const statut = document.getElementById("statut" + n);
-    if (termines.includes(n - 1)) {
-      statut.textContent = "Débloqué — Contenu bientôt disponible";
-    } else {
-      statut.textContent = "Verrouillé — Termine le cours précédent";
-    }
-  }
+  // Gestion du cours 01
+  const bouton1 = document.getElementById("terminer1");
 
-  const bouton = document.getElementById("terminer1");
-  bouton.textContent = termines.includes(1)
+  bouton1.textContent = termines.includes(1)
     ? "Cours terminé ✓ — Annuler"
     : "Marquer comme terminé";
+
+  // Gestion du cours 02
+  const cours2Debloque = termines.includes(1);
+
+  document.getElementById("statut2").hidden =
+    cours2Debloque;
+
+  document.getElementById("lien2").hidden =
+    !cours2Debloque;
+
+  document.getElementById("terminer2").hidden =
+    !cours2Debloque;
+
+  const bouton2 = document.getElementById("terminer2");
+
+  bouton2.textContent = termines.includes(2)
+    ? "Cours terminé ✓ — Annuler"
+    : "Marquer comme terminé";
+
+  // Affichage du statut des cours suivants
+  for (let n = 3; n <= 10; n++) {
+
+    const statut = document.getElementById("statut" + n);
+
+    if (termines.includes(n - 1)) {
+      statut.textContent =
+        "Débloqué — Contenu bientôt disponible";
+      statut.className = "unlocked";
+    } else {
+      statut.textContent =
+        "Verrouillé — Termine le cours précédent";
+      statut.className = "locked";
+    }
+  }
 }
 
-document.getElementById("terminer1").addEventListener("click", () => {
-  if (termines.includes(1)) {
-    termines = termines.filter(n => n !== 1);
+function gererCours(numero) {
+
+  if (termines.includes(numero)) {
+
+    // Annuler ce cours et les cours suivants
+    termines = termines.filter(n => n < numero);
+
   } else {
-    termines.push(1);
+
+    // Vérifier que le cours précédent est terminé
+    if (numero > 1 && !termines.includes(numero - 1)) {
+      return;
+    }
+
+    termines.push(numero);
   }
 
-  localStorage.setItem(CLE, JSON.stringify(termines));
+  sauvegarder();
   actualiser();
-});
+}
+
+document.getElementById("terminer1").addEventListener(
+  "click",
+  () => gererCours(1)
+);
+
+document.getElementById("terminer2").addEventListener(
+  "click",
+  () => gererCours(2)
+);
 
 actualiser();
 </script>
 
 </body>
-  </html>
-                                                 
+</html>
