@@ -142,7 +142,10 @@ try {
   coursTermines = JSON.parse(
     localStorage.getItem(CLE_PROGRESS) || "[]"
   );
-  if (!Array.isArray(coursTermines)) coursTermines = [];
+
+  if (!Array.isArray(coursTermines)) {
+    coursTermines = [];
+  }
 } catch (e) {
   coursTermines = [];
 }
@@ -150,37 +153,70 @@ try {
 const cartes = document.querySelectorAll(".course");
 
 const progression = document.createElement("section");
+
+progression.style.cssText =
+  "max-width:750px;margin:25px auto;padding:20px;background:#102018;border:1px solid #244b34;border-radius:12px;";
+
 progression.innerHTML = `
   <h2>Ma progression</h2>
-  <p id="compteur">0 cours terminé sur 10</p>
+  <p id="compteur"></p>
+  <p id="restants"></p>
+
   <div style="background:#244b34;border-radius:20px;height:14px;">
     <div id="barre" style="background:#38e878;width:0%;height:14px;border-radius:20px;"></div>
   </div>
-  <p id="pourcentage">0 %</p>
+
+  <p id="pourcentage"></p>
+
+  <h3 style="color:#63f59a;">Cours terminés</h3>
+  <ul id="listeTermines"></ul>
 `;
-progression.style.cssText =
-  "max-width:750px;margin:25px auto;padding:20px;background:#102018;border:1px solid #244b34;border-radius:12px;";
 
 document.querySelector("header").after(progression);
 
 function actualiserProgression() {
   const total = cartes.length;
   const nombre = coursTermines.length;
-  const pourcent = total ? Math.round(nombre / total * 100) : 0;
+  const restants = total - nombre;
+  const pourcent = total
+    ? Math.round(nombre / total * 100)
+    : 0;
 
   document.getElementById("compteur").textContent =
     nombre + " cours terminé(s) sur " + total;
+
+  document.getElementById("restants").textContent =
+    restants + " cours restant(s)";
 
   document.getElementById("barre").style.width =
     pourcent + "%";
 
   document.getElementById("pourcentage").textContent =
     pourcent + " % terminé";
+
+  const liste = document.getElementById("listeTermines");
+  liste.innerHTML = "";
+
+  cartes.forEach((carte, index) => {
+    if (coursTermines.includes(index + 1)) {
+      const titre = carte.querySelector("h3").textContent;
+      const element = document.createElement("li");
+      element.textContent = titre + " ✓";
+      liste.appendChild(element);
+    }
+  });
+
+  if (nombre === 0) {
+    const element = document.createElement("li");
+    element.textContent = "Aucun cours terminé pour le moment.";
+    liste.appendChild(element);
+  }
 }
 
 cartes.forEach((carte, index) => {
   const numero = index + 1;
   const bouton = document.createElement("button");
+
   bouton.style.cssText =
     "display:block;margin-top:12px;padding:11px 15px;border:0;border-radius:7px;background:#1c7541;color:white;font-weight:bold;";
 
@@ -201,14 +237,10 @@ cartes.forEach((carte, index) => {
       coursTermines.push(numero);
     }
 
-    try {
-      localStorage.setItem(
-        CLE_PROGRESS,
-        JSON.stringify(coursTermines)
-      );
-    } catch (e) {
-      alert("La sauvegarde est impossible sur cet appareil.");
-    }
+    localStorage.setItem(
+      CLE_PROGRESS,
+      JSON.stringify(coursTermines)
+    );
 
     actualiserBouton();
     actualiserProgression();
