@@ -132,6 +132,94 @@ h1, h2 { color: #38e878; }
 
 <a class="back" href="../../../espace-etudiant.html">Retour à l'espace étudiant</a>
 
+  
+<script>
+const CLE_PROGRESS = "termux-academy-niveau-1";
+
+let coursTermines = [];
+
+try {
+  coursTermines = JSON.parse(
+    localStorage.getItem(CLE_PROGRESS) || "[]"
+  );
+  if (!Array.isArray(coursTermines)) coursTermines = [];
+} catch (e) {
+  coursTermines = [];
+}
+
+const cartes = document.querySelectorAll(".course");
+
+const progression = document.createElement("section");
+progression.innerHTML = `
+  <h2>Ma progression</h2>
+  <p id="compteur">0 cours terminé sur 10</p>
+  <div style="background:#244b34;border-radius:20px;height:14px;">
+    <div id="barre" style="background:#38e878;width:0%;height:14px;border-radius:20px;"></div>
+  </div>
+  <p id="pourcentage">0 %</p>
+`;
+progression.style.cssText =
+  "max-width:750px;margin:25px auto;padding:20px;background:#102018;border:1px solid #244b34;border-radius:12px;";
+
+document.querySelector("header").after(progression);
+
+function actualiserProgression() {
+  const total = cartes.length;
+  const nombre = coursTermines.length;
+  const pourcent = total ? Math.round(nombre / total * 100) : 0;
+
+  document.getElementById("compteur").textContent =
+    nombre + " cours terminé(s) sur " + total;
+
+  document.getElementById("barre").style.width =
+    pourcent + "%";
+
+  document.getElementById("pourcentage").textContent =
+    pourcent + " % terminé";
+}
+
+cartes.forEach((carte, index) => {
+  const numero = index + 1;
+  const bouton = document.createElement("button");
+  bouton.style.cssText =
+    "display:block;margin-top:12px;padding:11px 15px;border:0;border-radius:7px;background:#1c7541;color:white;font-weight:bold;";
+
+  function actualiserBouton() {
+    if (coursTermines.includes(numero)) {
+      bouton.textContent = "Terminé ✓";
+      bouton.style.background = "#246b42";
+    } else {
+      bouton.textContent = "Marquer comme terminé";
+      bouton.style.background = "#1c7541";
+    }
+  }
+
+  bouton.addEventListener("click", () => {
+    if (coursTermines.includes(numero)) {
+      coursTermines = coursTermines.filter(n => n !== numero);
+    } else {
+      coursTermines.push(numero);
+    }
+
+    try {
+      localStorage.setItem(
+        CLE_PROGRESS,
+        JSON.stringify(coursTermines)
+      );
+    } catch (e) {
+      alert("La sauvegarde est impossible sur cet appareil.");
+    }
+
+    actualiserBouton();
+    actualiserProgression();
+  });
+
+  carte.appendChild(bouton);
+  actualiserBouton();
+});
+
+actualiserProgression();
+</script>
 </body>
   </html>
   
