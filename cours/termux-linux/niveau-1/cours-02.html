@@ -1,1 +1,211 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cours 02 - Installation et configuration de Termux</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 20px;
+  background: #07110c;
+  color: #e5f5e9;
+  font-family: Arial, sans-serif;
+  line-height: 1.8;
+}
+header {
+  text-align: center;
+  padding: 25px 15px;
+  background: #10251a;
+  border: 1px solid #1c7541;
+  border-radius: 14px;
+}
+h1, h2 { color: #38e878; }
+section {
+  max-width: 850px;
+  margin: 20px auto;
+  padding: 20px;
+  background: #102018;
+  border: 1px solid #244b34;
+  border-radius: 12px;
+}
+code {
+  color: #63f59a;
+  background: #06130b;
+  padding: 3px 6px;
+  border-radius: 5px;
+}
+.command {
+  display: block;
+  padding: 12px;
+  margin: 12px 0;
+  background: #06130b;
+  border-left: 4px solid #38e878;
+  border-radius: 6px;
+  overflow-wrap: anywhere;
+}
+.important { color: #ffd166; }
+a { color: #63f59a; }
+</style>
+</head>
+<body>
 
+<header>
+<h1>TERMUX ACADEMY</h1>
+<p>Formation Termux & Linux</p>
+<h2>Cours 02 : Installation et configuration de Termux</h2>
+<p>Niveau 1 — Débutant</p>
+</header>
+
+<section>
+<h2>1. Objectifs du cours</h2>
+<p>À la fin de cette leçon, tu seras capable de :</p>
+<ul>
+<li>Identifier les sources officielles de téléchargement de Termux.</li>
+<li>Installer correctement Termux sur Android.</li>
+<li>Comprendre les premières étapes de configuration.</li>
+<li>Mettre à jour les paquets.</li>
+<li>Vérifier que ton environnement fonctionne.</li>
+</ul>
+</section>
+
+<section>
+<h2>2. Pourquoi bien installer Termux ?</h2>
+<p>Termux est un environnement de terminal qui fonctionne directement sur Android. Il permet d'utiliser des outils Linux, d'apprendre la programmation et de réaliser des projets informatiques.</p>
+<p>Une installation correcte est importante pour éviter les erreurs, les versions obsolètes et les problèmes de paquets.</p>
+<p class="important">Attention : télécharge Termux depuis une source fiable. Évite les fichiers APK provenant de sites inconnus.</p>
+</section>
+
+<section>
+<h2>3. Où télécharger Termux ?</h2>
+<p>Les sources recommandées sont :</p>
+<ul>
+<li><strong>F-Droid :</strong> <a href="https://f-droid.org/packages/com.termux/" target="_blank" rel="noopener">ouvrir la page Termux sur F-Droid</a>.</li>
+<li><strong>GitHub officiel :</strong> <a href="https://github.com/termux/termux-app/releases" target="_blank" rel="noopener">consulter les versions de Termux</a>.</li>
+</ul>
+<p>F-Droid est une plateforme de distribution d'applications Android libres. GitHub permet de consulter les versions publiées par le projet Termux.</p>
+<p class="important">Important : n'installe pas simultanément des versions de Termux provenant de signatures différentes. Les applications et leurs extensions doivent être compatibles et signées de la même manière.</p>
+</section>
+
+<section>
+<h2>4. Installer Termux depuis F-Droid</h2>
+<ol>
+<li>Ouvre F-Droid sur ton téléphone.</li>
+<li>Recherche « Termux ».</li>
+<li>Vérifie que le nom du paquet est <code>com.termux</code>.</li>
+<li>Ouvre la fiche de l'application.</li>
+<li>Appuie sur Installer.</li>
+<li>Attends la fin du téléchargement et de l'installation.</li>
+<li>Ouvre Termux.</li>
+</ol>
+<p>Au premier démarrage, Termux prépare son environnement. Patiente jusqu'à ce que l'invite de commande apparaisse.</p>
+</section>
+
+<section>
+<h2>5. Comprendre la configuration initiale</h2>
+<p>Lorsque Termux démarre, tu arrives dans un terminal. Tu peux alors saisir des commandes.</p>
+<p>Avant d'installer des outils, il est recommandé de mettre à jour la liste des paquets et les paquets déjà installés.</p>
+<p>Un paquet est un ensemble de fichiers et de programmes installables et gérables par un gestionnaire de paquets.</p>
+</section>
+
+<section>
+<h2>6. Mettre à jour Termux</h2>
+<p>La commande suivante actualise la liste des paquets disponibles :</p>
+<code class="command">pkg update</code>
+<p>Ensuite, cette commande installe les mises à jour disponibles :</p>
+<code class="command">pkg upgrade</code>
+<p>Si Termux demande une confirmation, lis le message puis réponds <code>y</code> et appuie sur Entrée pour continuer.</p>
+<p>Selon les mises à jour, le téléchargement peut prendre un certain temps. Une connexion Internet est nécessaire.</p>
+<p class="important">Ne ferme pas Termux pendant une mise à jour. Si une erreur apparaît, lis le message avant de recommencer.</p>
+</section>
+
+<section>
+<h2>7. Comprendre quelques commandes utiles</h2>
+<p><code>pkg</code> : gestionnaire de paquets simplifié de Termux.</p>
+<p><code>pkg update</code> : actualise les informations sur les paquets.</p>
+<p><code>pkg upgrade</code> : met à niveau les paquets installés.</p>
+<p><code>termux-info</code> : affiche des informations sur l'environnement Termux.</p>
+<p><code>clear</code> : nettoie l'affichage du terminal.</p>
+</section>
+
+<section>
+<h2>8. Vérifier l'installation</h2>
+<p>Après les mises à jour, exécute cette commande :</p>
+<code class="command">termux-info</code>
+<p>Observe les informations affichées. Elles peuvent notamment indiquer la version de Termux, la version d'Android et les dépôts configurés.</p>
+<p>Tu peux également tester :</p>
+<code class="command">pwd</code>
+<p>Cette commande affiche le chemin du dossier dans lequel tu travailles.</p>
+</section>
+
+<section>
+<h2>9. Exercice pratique</h2>
+<p>Réalise les actions suivantes dans Termux :</p>
+<ol>
+<li>Vérifie que Termux est installé.</li>
+<li>Ouvre l'application.</li>
+<li>Exécute <code>pkg update</code>.</li>
+<li>Exécute <code>pkg upgrade</code>.</li>
+<li>Exécute <code>termux-info</code>.</li>
+<li>Exécute <code>pwd</code>.</li>
+</ol>
+<p>Note les éventuels messages d'erreur et les informations importantes.</p>
+</section>
+
+<section>
+<h2>10. Mini-projet : préparer son environnement</h2>
+<p>Ton objectif est de vérifier que ton installation Termux est prête pour les prochaines formations.</p>
+<p>Tu dois réussir à :</p>
+<ul>
+<li>Ouvrir Termux sans erreur.</li>
+<li>Mettre à jour les paquets.</li>
+<li>Afficher les informations de Termux.</li>
+<li>Afficher ton dossier de travail.</li>
+</ul>
+<p>Lorsque toutes ces étapes sont réussies, ton environnement de base est prêt.</p>
+</section>
+
+<section>
+<h2>11. Quiz de révision</h2>
+<ol>
+<li>Quelle source fiable permet de télécharger Termux ?</li>
+<li>Quel est le rôle de la commande <code>pkg update</code> ?</li>
+<li>À quoi sert <code>pkg upgrade</code> ?</li>
+<li>Quelle commande affiche les informations de Termux ?</li>
+<li>Pourquoi faut-il éviter les APK provenant de sites inconnus ?</li>
+</ol>
+<h3>Correction du quiz</h3>
+<ol>
+<li>F-Droid ou les versions publiées sur le GitHub officiel de Termux.</li>
+<li>Elle actualise la liste des paquets disponibles.</li>
+<li>Elle met à niveau les paquets installés.</li>
+<li><code>termux-info</code>.</li>
+<li>Parce qu'ils peuvent être modifiés, obsolètes ou dangereux.</li>
+</ol>
+</section>
+
+<section>
+<h2>12. Évaluation finale</h2>
+<p>Vérifie les compétences suivantes :</p>
+<ul>
+<li>Je sais identifier une source fiable pour Termux.</li>
+<li>Je sais installer et ouvrir Termux.</li>
+<li>Je sais actualiser les paquets.</li>
+<li>Je sais mettre à niveau les paquets.</li>
+<li>Je sais afficher les informations de mon environnement.</li>
+</ul>
+<p><strong>Critère de réussite :</strong> réussir les manipulations pratiques et expliquer le rôle des commandes utilisées.</p>
+</section>
+
+<section>
+<h2>13. Conclusion</h2>
+<p>Bravo ! Tu connais maintenant les principales étapes d'installation et de configuration de Termux.</p>
+<p>Dans le prochain cours, tu découvriras les commandes Linux essentielles.</p>
+<p><a href="index.html">Retour aux 10 cours du Niveau 1</a></p>
+<p><a href="../../../espace-etudiant.html">Retour à l'espace étudiant</a></p>
+</section>
+
+</body>
+  </html>
+  
