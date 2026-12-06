@@ -6,9 +6,7 @@
 <title>Termux Academy - Niveau 1</title>
 
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
@@ -27,13 +25,9 @@ header {
   border-radius: 15px;
 }
 
-h1, h2 {
-  color: #38e878;
-}
+h1, h2 { color: #38e878; }
 
-.intro {
-  color: #b5c8bb;
-}
+.intro, .course p { color: #b5c8bb; }
 
 .courses {
   max-width: 750px;
@@ -49,16 +43,9 @@ h1, h2 {
   padding: 18px;
 }
 
-.course h3 {
-  color: #63f59a;
-}
+.course h3 { color: #63f59a; }
 
-.course p {
-  color: #b5c8bb;
-}
-
-.course a,
-button {
+.course a, button {
   display: inline-block;
   margin-top: 10px;
   padding: 11px 15px;
@@ -72,28 +59,20 @@ button {
   font-size: 14px;
 }
 
-button:hover,
-.course a:hover {
+button:hover, .course a:hover {
   background: #269b57;
 }
 
-[hidden] {
-  display: none !important;
-}
+[hidden] { display: none !important; }
 
-.locked {
+.locked, .unlocked {
   display: block;
   margin-top: 10px;
-  color: #ffd166;
   font-weight: bold;
 }
 
-.unlocked {
-  display: block;
-  margin-top: 10px;
-  color: #63f59a;
-  font-weight: bold;
-}
+.locked { color: #ffd166; }
+.unlocked { color: #63f59a; }
 
 #progression {
   max-width: 750px;
@@ -141,7 +120,6 @@ button:hover,
 
 <section id="progression">
   <h2>Ma progression</h2>
-
   <p id="compteur">Chargement...</p>
   <p id="restants"></p>
 
@@ -160,35 +138,24 @@ button:hover,
   <div class="course">
     <h3>Cours 01 : Découverte de Termux et du terminal</h3>
     <p>Découvrir Termux, Linux et les premières commandes.</p>
-
     <a href="cours-01.html">Ouvrir le cours</a>
-
-    <button id="terminer1">
-      Marquer comme terminé
-    </button>
+    <button id="terminer1">Marquer comme terminé</button>
   </div>
 
   <div class="course">
     <h3>Cours 02 : Installation et configuration de Termux</h3>
     <p>Préparer correctement son environnement de travail.</p>
-
-    <span class="locked" id="statut2">
-      Verrouillé — Termine le cours 01
-    </span>
-
-    <a href="cours-02.html" id="lien2" hidden>
-      Ouvrir le cours
-    </a>
-
-    <button id="terminer2" hidden>
-      Marquer comme terminé
-    </button>
+    <span class="locked" id="statut2">Verrouillé — Termine le cours 01</span>
+    <a href="cours-02.html" id="lien2" hidden>Ouvrir le cours</a>
+    <button id="terminer2" hidden>Marquer comme terminé</button>
   </div>
 
   <div class="course">
     <h3>Cours 03 : Les commandes Linux essentielles</h3>
     <p>Apprendre les principales commandes du terminal.</p>
-    <span class="locked" id="statut3">Verrouillé</span>
+    <span class="locked" id="statut3">Verrouillé — Termine le cours 02</span>
+    <a href="cours-03.html" id="lien3" hidden>Ouvrir le cours</a>
+    <button id="terminer3" hidden>Marquer comme terminé</button>
   </div>
 
   <div class="course">
@@ -258,14 +225,13 @@ termines = [...new Set(
   termines.filter(n =>
     Number.isInteger(n) && n >= 1 && n <= 10
   )
-)];
+)].sort((a, b) => a - b);
 
 function sauvegarder() {
   localStorage.setItem(CLE, JSON.stringify(termines));
 }
 
 function actualiser() {
-
   const nombre = termines.length;
   const pourcent = nombre * 10;
 
@@ -288,44 +254,37 @@ function actualiser() {
     liste.innerHTML =
       "<li>Aucun cours terminé pour le moment.</li>";
   } else {
-    [...termines].sort((a, b) => a - b).forEach(numero => {
+    termines.forEach(numero => {
       const li = document.createElement("li");
-
       li.textContent =
         "Cours " + String(numero).padStart(2, "0") + " ✓";
-
       liste.appendChild(li);
     });
   }
 
-  // Gestion du cours 01
-  const bouton1 = document.getElementById("terminer1");
+  // Gestion des trois premiers cours
+  for (let n = 1; n <= 3; n++) {
+    const bouton = document.getElementById("terminer" + n);
 
-  bouton1.textContent = termines.includes(1)
-    ? "Cours terminé ✓ — Annuler"
-    : "Marquer comme terminé";
+    bouton.textContent = termines.includes(n)
+      ? "Cours terminé ✓ — Annuler"
+      : "Marquer comme terminé";
 
-  // Gestion du cours 02
-  const cours2Debloque = termines.includes(1);
+    if (n > 1) {
+      const debloque = termines.includes(n - 1);
 
-  document.getElementById("statut2").hidden =
-    cours2Debloque;
+      document.getElementById("statut" + n).hidden = debloque;
+      document.getElementById("lien" + n).hidden = !debloque;
+      bouton.hidden = !debloque;
 
-  document.getElementById("lien2").hidden =
-    !cours2Debloque;
+      document.getElementById("statut" + n).textContent =
+        "Verrouillé — Termine le cours " +
+        String(n - 1).padStart(2, "0");
+    }
+  }
 
-  document.getElementById("terminer2").hidden =
-    !cours2Debloque;
-
-  const bouton2 = document.getElementById("terminer2");
-
-  bouton2.textContent = termines.includes(2)
-    ? "Cours terminé ✓ — Annuler"
-    : "Marquer comme terminé";
-
-  // Affichage du statut des cours suivants
-  for (let n = 3; n <= 10; n++) {
-
+  // Gestion des cours 04 à 10
+  for (let n = 4; n <= 10; n++) {
     const statut = document.getElementById("statut" + n);
 
     if (termines.includes(n - 1)) {
@@ -341,35 +300,28 @@ function actualiser() {
 }
 
 function gererCours(numero) {
-
   if (termines.includes(numero)) {
-
-    // Annuler ce cours et les cours suivants
+    // Annuler ce cours et tous les suivants
     termines = termines.filter(n => n < numero);
-
   } else {
-
-    // Vérifier que le cours précédent est terminé
     if (numero > 1 && !termines.includes(numero - 1)) {
       return;
     }
 
     termines.push(numero);
+    termines.sort((a, b) => a - b);
   }
 
   sauvegarder();
   actualiser();
 }
 
-document.getElementById("terminer1").addEventListener(
-  "click",
-  () => gererCours(1)
-);
-
-document.getElementById("terminer2").addEventListener(
-  "click",
-  () => gererCours(2)
-);
+for (let n = 1; n <= 3; n++) {
+  document.getElementById("terminer" + n).addEventListener(
+    "click",
+    () => gererCours(n)
+  );
+}
 
 actualiser();
 </script>
