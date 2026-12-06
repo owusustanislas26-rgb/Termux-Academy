@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Termux & Linux - Niveau 1</title>
+<title>Termux Academy - Niveau 1</title>
 <style>
 * { box-sizing: border-box; }
 body {
@@ -34,18 +34,22 @@ h1, h2 { color: #38e878; }
   border-radius: 12px;
   padding: 18px;
 }
-.course h3 { margin-top: 0; color: #63f59a; }
+.course h3 { color: #63f59a; }
 .course p { color: #b5c8bb; }
-.course a {
+.course a, button {
   display: inline-block;
-  margin-top: 8px;
-  padding: 10px 15px;
+  margin-top: 10px;
+  padding: 11px 15px;
   background: #1c7541;
   color: white;
   text-decoration: none;
+  border: 0;
   border-radius: 7px;
+  font-weight: bold;
 }
 .locked {
+  display: block;
+  margin-top: 10px;
   color: #ffd166;
   font-weight: bold;
 }
@@ -54,6 +58,25 @@ h1, h2 { color: #38e878; }
   text-align: center;
   color: #63f59a;
   margin: 30px auto;
+}
+#progression {
+  max-width: 750px;
+  margin: 25px auto;
+  padding: 20px;
+  background: #102018;
+  border: 1px solid #244b34;
+  border-radius: 12px;
+}
+#fond-barre {
+  height: 14px;
+  background: #244b34;
+  border-radius: 20px;
+}
+#barre {
+  height: 14px;
+  width: 0;
+  background: #38e878;
+  border-radius: 20px;
 }
 </style>
 </head>
@@ -66,66 +89,77 @@ h1, h2 { color: #38e878; }
   <p class="intro">Les 10 cours fondamentaux pour découvrir Termux et Linux.</p>
 </header>
 
+<section id="progression">
+  <h2>Ma progression</h2>
+  <p id="compteur">Chargement...</p>
+  <p id="restants"></p>
+  <div id="fond-barre"><div id="barre"></div></div>
+  <p id="pourcentage"></p>
+  <h3>Cours terminés</h3>
+  <ul id="liste"></ul>
+</section>
+
 <main class="courses">
 
 <div class="course">
   <h3>Cours 01 : Découverte de Termux et du terminal</h3>
   <p>Découvrir Termux, Linux et les premières commandes.</p>
   <a href="cours-01.html">Ouvrir le cours</a>
+  <button id="terminer1">Marquer comme terminé</button>
 </div>
 
 <div class="course">
   <h3>Cours 02 : Installation et configuration de Termux</h3>
   <p>Préparer correctement son environnement de travail.</p>
-  <span class="locked">Bientôt disponible</span>
+  <span class="locked" id="statut2">Verrouillé</span>
 </div>
 
 <div class="course">
   <h3>Cours 03 : Les commandes Linux essentielles</h3>
   <p>Apprendre les principales commandes du terminal.</p>
-  <span class="locked">Bientôt disponible</span>
+  <span class="locked" id="statut3">Verrouillé</span>
 </div>
 
 <div class="course">
   <h3>Cours 04 : Naviguer dans les dossiers et fichiers</h3>
   <p>Se déplacer facilement dans l'environnement Termux.</p>
-  <span class="locked">Bientôt disponible</span>
+  <span class="locked" id="statut4">Verrouillé</span>
 </div>
 
 <div class="course">
   <h3>Cours 05 : Créer et gérer des fichiers</h3>
   <p>Créer, modifier, déplacer et supprimer des fichiers.</p>
-  <span class="locked">Bientôt disponible</span>
+  <span class="locked" id="statut5">Verrouillé</span>
 </div>
 
 <div class="course">
   <h3>Cours 06 : Télécharger des fichiers depuis Internet</h3>
   <p>Découvrir les méthodes de téléchargement.</p>
-  <span class="locked">Bientôt disponible</span>
+  <span class="locked" id="statut6">Verrouillé</span>
 </div>
 
 <div class="course">
   <h3>Cours 07 : Installer des paquets avec APT</h3>
   <p>Installer et gérer des outils dans Termux.</p>
-  <span class="locked">Bientôt disponible</span>
+  <span class="locked" id="statut7">Verrouillé</span>
 </div>
 
 <div class="course">
   <h3>Cours 08 : Permissions et accès</h3>
   <p>Comprendre les autorisations et les permissions.</p>
-  <span class="locked">Bientôt disponible</span>
+  <span class="locked" id="statut8">Verrouillé</span>
 </div>
 
 <div class="course">
   <h3>Cours 09 : Découvrir les scripts Bash</h3>
   <p>Comprendre et écrire ses premières instructions automatisées.</p>
-  <span class="locked">Bientôt disponible</span>
+  <span class="locked" id="statut9">Verrouillé</span>
 </div>
 
 <div class="course">
   <h3>Cours 10 : Premier mini-projet avec Termux</h3>
   <p>Mettre en pratique les connaissances acquises.</p>
-  <span class="locked">Bientôt disponible</span>
+  <span class="locked" id="statut10">Verrouillé</span>
 </div>
 
 </main>
@@ -133,173 +167,7 @@ h1, h2 { color: #38e878; }
 <a class="back" href="../../../espace-etudiant.html">Retour à l'espace étudiant</a>
 
 <script>
-const CLE_PROGRESS = "termux-academy-niveau-1";
-
-let coursTermines = [];
-
-try {
-  coursTermines = JSON.parse(
-    localStorage.getItem(CLE_PROGRESS) || "[]"
-  );
-
-  if (!Array.isArray(coursTermines)) {
-    coursTermines = [];
-  }
-} catch (e) {
-  coursTermines = [];
-}
-
-const cartes = document.querySelectorAll(".course");
-
-const progression = document.createElement("section");
-
-progression.style.cssText =
-  "max-width:750px;margin:25px auto;padding:20px;background:#102018;border:1px solid #244b34;border-radius:12px;";
-
-progression.innerHTML = `
-  <h2>Ma progression</h2>
-  <p id="compteur"></p>
-  <p id="restants"></p>
-
-  <div style="background:#244b34;border-radius:20px;height:14px;">
-    <div id="barre" style="background:#38e878;width:0%;height:14px;border-radius:20px;"></div>
-  </div>
-
-  <p id="pourcentage"></p>
-
-  <h3 style="color:#63f59a;">Cours terminés</h3>
-  <ul id="listeTermines"></ul>
-`;
-
-document.querySelector("header").after(progression);
-
-function actualiserProgression() {
-  const total = cartes.length;
-  const nombre = coursTermines.length;
-  const restants = total - nombre;
-  const pourcent = total
-    ? Math.round(nombre / total * 100)
-    : 0;
-
-  document.getElementById("compteur").textContent =
-    nombre + " cours terminé(s) sur " + total;
-
-  document.getElementById("restants").textContent =
-    restants + " cours restant(s)";
-
-  document.getElementById("barre").style.width =
-    pourcent + "%";
-
-  document.getElementById("pourcentage").textContent =
-    pourcent + " % terminé";
-
-  const liste = document.getElementById("listeTermines");
-  liste.innerHTML = "";
-
-  cartes.forEach((carte, index) => {
-    if (coursTermines.includes(index + 1)) {
-      const titre = carte.querySelector("h3").textContent;
-      const element = document.createElement("li");
-      element.textContent = titre + " ✓";
-      liste.appendChild(element);
-    }
-  });
-
-  if (nombre === 0) {
-    const element = document.createElement("li");
-    element.textContent = "Aucun cours terminé pour le moment.";
-    liste.appendChild(element);
-  }
-}
-
-<script>
-const CLE_PROGRESS = "termux-academy-niveau-1";
-
-let coursTermines = [];
-
-try {
-  coursTermines = JSON.parse(localStorage.getItem(CLE_PROGRESS) || "[]");
-  if (!Array.isArray(coursTermines)) coursTermines = [];
-} catch (e) {
-  coursTermines = [];
-}
-
-const cartes = document.querySelectorAll(".course");
-
-const progression = document.createElement("section");
-progression.style.cssText = "max-width:750px;margin:25px auto;padding:20px;background:#102018;border:1px solid #244b34;border-radius:12px;";
-
-progression.innerHTML = `
-  <h2>Ma progression</h2>
-  <p id="compteur"></p>
-  <p id="restants"></p>
-  <div style="background:#244b34;border-radius:20px;height:14px;">
-    <div id="barre" style="background:#38e878;width:0%;height:14px;border-radius:20px;"></div>
-  </div>
-  <p id="pourcentage"></p>
-  <h3 style="color:#63f59a;">Cours terminés</h3>
-  <ul id="listeTermines"></ul>
-`;
-
-document.querySelector("header").after(progression);
-
-function actualiserProgression() {
-  const total = cartes.length;
-  const nombre = coursTermines.length;
-  const pourcent = total ? Math.round(nombre / total * 100) : 0;
-
-  document.getElementById("compteur").textContent = nombre + " cours terminé(s) sur " + total;
-  document.getElementById("restants").textContent = (total - nombre) + " cours restant(s)";
-  document.getElementById("barre").style.width = pourcent + "%";
-  document.getElementById("pourcentage").textContent = pourcent + " % terminé";
-
-  const liste = document.getElementById("listeTermines");
-  liste.innerHTML = "";
-
-  cartes.forEach((carte, index) => {
-    if (coursTermines.includes(index + 1)) {
-      const element = document.createElement("li");
-      element.textContent = carte.querySelector("h3").textContent + " ✓";
-      liste.appendChild(element);
-    }
-  });
-
-  if (nombre === 0) {
-    const element = document.createElement("li");
-    element.textContent = "Aucun cours terminé pour le moment.";
-    liste.appendChild(element);
-  }
-}
-
-function sauvegarder() {
-  localStorage.setItem(CLE_PROGRESS, JSON.stringify(coursTermines));
-}
-
-cartes.forEach((carte, index) => {
-  const numero = index + 1;
-  const bouton = document.createElement("button");
-  const lien = carte.querySelector("a");
-  const statut = carte.querySelector(".locked");
-
-  const accessible = numero === 1 || coursTermines.includes(numero - 1);
-
-  if (!accessible) {
-    carte.style.opacity = "0.65";
-    if (lien) lien.remove();
-    if (statut) statut.textContent = "Verrouillé — Termine le cours précédent";
-  } else if (statut) {
-    statut.textContent = "Débloqué — Contenu bientôt disponible";
-  }
-
-  bouton.style.cssText = "display:block;margin-top:12px;padding:11px 15px;border:0;border-radius:7px;background:#1c7541;color:white;font-weight:bold;";
-
-  function actualiserBouton() {
-    if (coursTermines.includes(numero)) {
-      bouton.textContent = "Terminé ✓";
-      bouton.style.background = "#246b42";
-<script>
 const CLE = "termux-academy-niveau-1";
-
 let termines = [];
 
 try {
@@ -309,35 +177,17 @@ try {
   termines = [];
 }
 
-const cartes = document.querySelectorAll(".course");
-
-const bloc = document.createElement("section");
-bloc.style.cssText = "max-width:750px;margin:25px auto;padding:20px;background:#102018;border:1px solid #244b34;border-radius:12px;color:white;";
-
-bloc.innerHTML = `
-  <h2>Ma progression</h2>
-  <p id="compteur"></p>
-  <p id="restants"></p>
-  <div style="background:#244b34;height:14px;border-radius:20px;">
-    <div id="barre" style="background:#38e878;height:14px;width:0%;border-radius:20px;"></div>
-  </div>
-  <p id="pourcentage"></p>
-  <h3>Cours terminés</h3>
-  <ul id="liste"></ul>
-`;
-
-document.querySelector("header").after(bloc);
+termines = termines.filter(n => Number.isInteger(n) && n >= 1 && n <= 10);
 
 function actualiser() {
   const nombre = termines.length;
-  const total = cartes.length;
-  const pourcent = Math.round(nombre / total * 100);
+  const pourcent = nombre * 10;
 
   document.getElementById("compteur").textContent =
-    nombre + " cours terminé(s) sur " + total;
+    nombre + " cours terminé(s) sur 10";
 
   document.getElementById("restants").textContent =
-    (total - nombre) + " cours restant(s)";
+    (10 - nombre) + " cours restant(s)";
 
   document.getElementById("barre").style.width = pourcent + "%";
   document.getElementById("pourcentage").textContent =
@@ -346,64 +196,45 @@ function actualiser() {
   const liste = document.getElementById("liste");
   liste.innerHTML = "";
 
-  cartes.forEach((carte, index) => {
-    if (termines.includes(index + 1)) {
-      const li = document.createElement("li");
-      li.textContent = carte.querySelector("h3").textContent;
-      liste.appendChild(li);
-    }
-  });
-
   if (nombre === 0) {
     liste.innerHTML = "<li>Aucun cours terminé pour le moment.</li>";
+  } else {
+    termines.sort((a,b) => a-b).forEach(numero => {
+      const li = document.createElement("li");
+      li.textContent = "Cours " + String(numero).padStart(2,"0") + " ✓";
+      liste.appendChild(li);
+    });
   }
-}
 
-cartes.forEach((carte, index) => {
-  const numero = index + 1;
-  const statut = carte.querySelector(".locked");
-  const lien = carte.querySelector("a");
-
-  const accessible = numero === 1 || termines.includes(numero - 1);
-
-  if (numero > 1) {
-    if (accessible) {
+  for (let n = 2; n <= 10; n++) {
+    const statut = document.getElementById("statut" + n);
+    if (termines.includes(n - 1)) {
       statut.textContent = "Débloqué — Contenu bientôt disponible";
     } else {
       statut.textContent = "Verrouillé — Termine le cours précédent";
-      carte.style.opacity = "0.65";
     }
   }
 
-  if (numero === 1) {
-    const bouton = document.createElement("button");
-    bouton.style.cssText = "display:block;margin-top:12px;padding:11px 15px;border:0;border-radius:7px;background:#1c7541;color:white;font-weight:bold;";
+  const bouton = document.getElementById("terminer1");
+  bouton.textContent = termines.includes(1)
+    ? "Cours terminé ✓ — Annuler"
+    : "Marquer comme terminé";
+}
 
-    function afficherBouton() {
-      bouton.textContent = termines.includes(1)
-        ? "Terminé ✓"
-        : "Marquer comme terminé";
-    }
-
-    afficherBouton();
-
-    bouton.addEventListener("click", () => {
-      if (termines.includes(1)) {
-        termines = termines.filter(n => n !== 1);
-      } else {
-        termines.push(1);
-      }
-
-      localStorage.setItem(CLE, JSON.stringify(termines));
-      location.reload();
-    });
-
-    carte.appendChild(bouton);
+document.getElementById("terminer1").addEventListener("click", () => {
+  if (termines.includes(1)) {
+    termines = termines.filter(n => n !== 1);
+  } else {
+    termines.push(1);
   }
+
+  localStorage.setItem(CLE, JSON.stringify(termines));
+  actualiser();
 });
 
 actualiser();
 </script>
+
 </body>
   </html>
-  
+                                                 
