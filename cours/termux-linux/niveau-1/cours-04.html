@@ -1,1 +1,652 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cours 04 - Naviguer dans les dossiers et fichiers | Termux Academy</title>
 
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 18px;
+  background: #07110c;
+  color: #e5f5e9;
+  font-family: Arial, sans-serif;
+  line-height: 1.8;
+}
+
+header, section {
+  max-width: 850px;
+  margin: 20px auto;
+  padding: 22px;
+  background: #102018;
+  border: 1px solid #244b34;
+  border-radius: 13px;
+}
+
+header {
+  text-align: center;
+  background: #10251a;
+  border-color: #1c7541;
+}
+
+h1, h2, h3 { color: #38e878; }
+
+p, li { color: #d0dfd4; }
+
+strong { color: #63f59a; }
+
+code {
+  color: #63f59a;
+  background: #07110c;
+  padding: 3px 7px;
+  border-radius: 5px;
+}
+
+pre {
+  background: #050b07;
+  color: #63f59a;
+  padding: 16px;
+  border-radius: 9px;
+  overflow-x: auto;
+  border: 1px solid #244b34;
+  line-height: 1.6;
+}
+
+.note {
+  padding: 13px;
+  background: #192d20;
+  border-left: 4px solid #38e878;
+  border-radius: 6px;
+}
+
+.warning {
+  padding: 13px;
+  background: #302516;
+  border-left: 4px solid #ffd166;
+  border-radius: 6px;
+}
+
+.question {
+  padding: 15px;
+  margin: 15px 0;
+  background: #0b1710;
+  border: 1px solid #244b34;
+  border-radius: 8px;
+}
+
+button {
+  padding: 12px 18px;
+  background: #1c7541;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover { background: #269b57; }
+
+.answer {
+  display: none;
+  color: #63f59a;
+  margin-top: 10px;
+}
+
+.back {
+  display: block;
+  text-align: center;
+  color: #63f59a;
+  margin: 30px auto;
+  text-decoration: none;
+}
+
+footer {
+  text-align: center;
+  color: #8da99a;
+  padding: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>TERMUX ACADEMY</h1>
+  <h2>Cours 04 : Naviguer dans les dossiers et fichiers</h2>
+  <p>Formation Termux & Linux — Niveau 1 : Débutant</p>
+  <p>Apprends à te déplacer dans ton environnement Linux.</p>
+</header>
+
+<section>
+  <h2>1. Objectifs du cours</h2>
+  <p>À la fin de cette leçon, tu seras capable de :</p>
+  <ul>
+    <li>Comprendre ce qu'est un dossier et un fichier.</li>
+    <li>Connaître le fonctionnement de l'arborescence Linux.</li>
+    <li>Afficher ton emplacement actuel.</li>
+    <li>Afficher le contenu d'un dossier.</li>
+    <li>Entrer dans un dossier et en sortir.</li>
+    <li>Afficher les fichiers cachés.</li>
+    <li>Créer et parcourir une arborescence simple.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>2. Comprendre les dossiers et les fichiers</h2>
+
+  <h3>Qu'est-ce qu'un fichier ?</h3>
+  <p>
+    Un fichier est un élément qui contient des informations.
+    Il peut contenir du texte, une image, une vidéo, un programme
+    ou d'autres données.
+  </p>
+
+  <p>Exemples :</p>
+  <pre>
+document.txt
+photo.jpg
+musique.mp3
+programme.py
+  </pre>
+
+  <h3>Qu'est-ce qu'un dossier ?</h3>
+  <p>
+    Un dossier est un espace qui permet de ranger et d'organiser
+    des fichiers et d'autres dossiers.
+  </p>
+
+  <p>Exemple d'organisation :</p>
+  <pre>
+Maison/
+├── Documents/
+│   ├── cours.txt
+│   └── devoir.txt
+├── Images/
+│   └── photo.jpg
+└── Projets/
+    └── programme.py
+  </pre>
+
+  <div class="note">
+    <strong>À retenir :</strong> un dossier peut contenir plusieurs
+    fichiers et sous-dossiers. Cette organisation forme une arborescence.
+  </div>
+</section>
+
+<section>
+  <h2>3. Comprendre l'arborescence Linux</h2>
+
+  <p>
+    Linux organise ses fichiers sous forme d'une structure
+    hiérarchique. À son sommet se trouve le répertoire racine,
+    représenté par le symbole <code>/</code>.
+  </p>
+
+  <pre>
+/
+├── home/
+├── usr/
+├── etc/
+├── var/
+├── tmp/
+└── ...
+  </pre>
+
+  <p>
+    Dans Termux, ton environnement utilisateur se trouve généralement
+    dans un dossier dont le chemin commence par :
+  </p>
+
+  <pre>
+/data/data/com.termux/files/home
+  </pre>
+
+  <p>
+    C'est ton répertoire personnel par défaut. Tu peux y créer
+    tes projets, tes fichiers et tes dossiers.
+  </p>
+
+  <div class="note">
+    <strong>Important :</strong> Termux possède son propre environnement
+    Linux. Son organisation n'est pas exactement celle d'une distribution
+    Linux installée sur un ordinateur.
+  </div>
+</section>
+
+<section>
+  <h2>4. La commande pwd</h2>
+
+  <p>
+    La commande <code>pwd</code> signifie
+    <strong>Print Working Directory</strong>.
+    Elle affiche le chemin complet du dossier dans lequel tu te trouves.
+  </p>
+
+  <h3>Exemple :</h3>
+  <pre>
+pwd
+  </pre>
+
+  <p>Résultat possible :</p>
+  <pre>
+/data/data/com.termux/files/home
+  </pre>
+
+  <p>
+    Ce résultat signifie que tu te trouves dans ton dossier personnel
+    de Termux.
+  </p>
+
+  <h3>Exercice pratique</h3>
+  <p>Ouvre Termux et exécute :</p>
+  <pre>
+pwd
+  </pre>
+  <p>Observe le chemin affiché.</p>
+</section>
+
+<section>
+  <h2>5. La commande ls</h2>
+
+  <p>
+    La commande <code>ls</code> permet d'afficher les fichiers
+    et dossiers présents dans ton emplacement actuel.
+  </p>
+
+  <h3>Commande simple :</h3>
+  <pre>
+ls
+  </pre>
+
+  <h3>Afficher les détails :</h3>
+  <pre>
+ls -l
+  </pre>
+
+  <p>
+    Cette option affiche notamment les permissions, le propriétaire,
+    la taille et la date de modification des éléments.
+  </p>
+
+  <h3>Afficher les fichiers cachés :</h3>
+  <pre>
+ls -a
+  </pre>
+
+  <p>
+    Sous Linux, les noms qui commencent par un point sont généralement
+    considérés comme cachés.
+  </p>
+
+  <h3>Combiner les options :</h3>
+  <pre>
+ls -la
+  </pre>
+
+  <div class="note">
+    <strong>À retenir :</strong>
+    <ul>
+      <li><code>ls</code> : liste simple.</li>
+      <li><code>ls -l</code> : affichage détaillé.</li>
+      <li><code>ls -a</code> : inclut les éléments cachés.</li>
+      <li><code>ls -la</code> : détails et éléments cachés.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>6. La commande cd</h2>
+
+  <p>
+    La commande <code>cd</code> signifie
+    <strong>Change Directory</strong>. Elle permet de changer
+    de dossier.
+  </p>
+
+  <h3>Entrer dans un dossier</h3>
+  <p>Si tu possèdes un dossier appelé Documents :</p>
+  <pre>
+cd Documents
+  </pre>
+
+  <h3>Revenir au dossier parent</h3>
+  <pre>
+cd ..
+  </pre>
+
+  <p>
+    Les deux points représentent le dossier parent,
+    c'est-à-dire le dossier qui contient celui dans lequel tu te trouves.
+  </p>
+
+  <h3>Revenir directement à ton dossier personnel</h3>
+  <pre>
+cd
+  </pre>
+
+  <p>Tu peux également utiliser :</p>
+  <pre>
+cd ~
+  </pre>
+
+  <h3>Aller vers un chemin précis</h3>
+  <pre>
+cd /data/data/com.termux/files/home
+  </pre>
+
+  <div class="warning">
+    Attention : <code>cd ..</code> ne supprime rien.
+    Cette commande te fait simplement remonter d'un niveau dans
+    l'arborescence.
+  </div>
+</section>
+
+<section>
+  <h2>7. Chemins absolus et chemins relatifs</h2>
+
+  <h3>Le chemin absolu</h3>
+  <p>
+    Un chemin absolu indique l'emplacement complet d'un fichier
+    ou d'un dossier depuis la racine <code>/</code>.
+  </p>
+
+  <pre>
+/data/data/com.termux/files/home/Documents
+  </pre>
+
+  <h3>Le chemin relatif</h3>
+  <p>
+    Un chemin relatif indique un emplacement par rapport au dossier
+    dans lequel tu te trouves actuellement.
+  </p>
+
+  <p>Si tu es dans ton dossier personnel :</p>
+  <pre>
+Documents
+  </pre>
+
+  <p>Les deux formes peuvent désigner le même dossier selon ton emplacement.</p>
+
+  <div class="note">
+    Un chemin absolu commence par <code>/</code>.
+    Un chemin relatif dépend de ton emplacement actuel.
+  </div>
+</section>
+
+<section>
+  <h2>8. Les symboles importants</h2>
+
+  <ul>
+    <li><code>/</code> : représente la racine du système.</li>
+    <li><code>.</code> : représente le dossier actuel.</li>
+    <li><code>..</code> : représente le dossier parent.</li>
+    <li><code>~</code> : représente ton dossier personnel.</li>
+  </ul>
+
+  <h3>Quelques exemples :</h3>
+  <pre>
+cd .
+cd ..
+cd ~
+ls .
+ls ..
+  </pre>
+
+  <p>
+    Ces symboles permettent de naviguer plus rapidement dans
+    l'arborescence.
+  </p>
+</section>
+
+<section>
+  <h2>9. Pratique guidée : créer une arborescence</h2>
+
+  <p>
+    Nous allons créer une petite organisation de dossiers
+    directement dans Termux.
+  </p>
+
+  <h3>Étape 1 : revenir à ton dossier personnel</h3>
+  <pre>
+cd ~
+  </pre>
+
+  <h3>Étape 2 : créer un dossier principal</h3>
+  <pre>
+mkdir MonEspace
+  </pre>
+
+  <h3>Étape 3 : entrer dans ce dossier</h3>
+  <pre>
+cd MonEspace
+  </pre>
+
+  <h3>Étape 4 : créer trois sous-dossiers</h3>
+  <pre>
+mkdir Documents Images Projets
+  </pre>
+
+  <h3>Étape 5 : vérifier le résultat</h3>
+  <pre>
+ls
+  </pre>
+
+  <p>Tu dois voir :</p>
+  <pre>
+Documents
+Images
+Projets
+  </pre>
+
+  <h3>Étape 6 : entrer dans Documents</h3>
+  <pre>
+cd Documents
+  </pre>
+
+  <h3>Étape 7 : vérifier ton emplacement</h3>
+  <pre>
+pwd
+  </pre>
+
+  <p>
+    Tu dois retrouver un chemin qui se termine par
+    <code>/MonEspace/Documents</code>.
+  </p>
+</section>
+
+<section>
+  <h2>10. Mini-projet : organiser ton espace de travail</h2>
+
+  <p>
+    Tu vas construire une arborescence pour organiser tes futures
+    formations et tes projets.
+  </p>
+
+  <h3>Exécute les commandes une par une :</h3>
+
+  <pre>
+cd ~
+mkdir Academy
+cd Academy
+mkdir Linux Python Web Cybersecurite
+mkdir -p Linux/Niveau-1
+mkdir -p Python/Debutant
+mkdir -p Web/HTML
+mkdir -p Cybersecurite/Bases
+ls
+  </pre>
+
+  <p>
+    La commande <code>mkdir -p</code> permet de créer plusieurs
+    niveaux de dossiers si nécessaire.
+  </p>
+
+  <h3>Vérifie ton résultat :</h3>
+  <pre>
+cd Linux/Niveau-1
+pwd
+  </pre>
+
+  <p>
+    Le chemin affiché doit se terminer par :
+    <code>/Academy/Linux/Niveau-1</code>.
+  </p>
+
+  <div class="note">
+    <strong>Mission accomplie :</strong> tu as créé un espace
+    de travail organisé pour plusieurs domaines informatiques.
+  </div>
+</section>
+
+<section>
+  <h2>11. Erreurs fréquentes et solutions</h2>
+
+  <h3>Erreur : No such file or directory</h3>
+  <p>
+    Cela signifie généralement que le dossier demandé n'existe pas
+    à cet emplacement ou que son nom est incorrect.
+  </p>
+  <p>Solution :</p>
+  <pre>
+ls
+  </pre>
+  <p>Vérifie le nom exact du dossier.</p>
+
+  <h3>Erreur : Permission denied</h3>
+  <p>
+    Tu ne possèdes peut-être pas les autorisations nécessaires
+    pour accéder à l'emplacement demandé.
+  </p>
+  <p>Reviens dans ton dossier personnel :</p>
+  <pre>
+cd ~
+  </pre>
+
+  <h3>Tu ne sais plus où tu te trouves</h3>
+  <p>Utilise simplement :</p>
+  <pre>
+pwd
+  </pre>
+</section>
+
+<section>
+  <h2>12. Quiz de compréhension</h2>
+
+  <div class="question">
+    <p><strong>Question 1 :</strong> Quelle commande affiche ton emplacement actuel ?</p>
+    <button onclick="afficher('r1')">Voir la réponse</button>
+    <p class="answer" id="r1">Réponse : pwd.</p>
+  </div>
+
+  <div class="question">
+    <p><strong>Question 2 :</strong> Quelle commande affiche les fichiers d'un dossier ?</p>
+    <button onclick="afficher('r2')">Voir la réponse</button>
+    <p class="answer" id="r2">Réponse : ls.</p>
+  </div>
+
+  <div class="question">
+    <p><strong>Question 3 :</strong> Quelle commande permet d'entrer dans Documents ?</p>
+    <button onclick="afficher('r3')">Voir la réponse</button>
+    <p class="answer" id="r3">Réponse : cd Documents.</p>
+  </div>
+
+  <div class="question">
+    <p><strong>Question 4 :</strong> Que signifie cd .. ?</p>
+    <button onclick="afficher('r4')">Voir la réponse</button>
+    <p class="answer" id="r4">Réponse : revenir au dossier parent.</p>
+  </div>
+
+  <div class="question">
+    <p><strong>Question 5 :</strong> Quelle commande affiche les fichiers cachés ?</p>
+    <button onclick="afficher('r5')">Voir la réponse</button>
+    <p class="answer" id="r5">Réponse : ls -a.</p>
+  </div>
+
+  <div class="question">
+    <p><strong>Question 6 :</strong> Quel symbole représente ton dossier personnel ?</p>
+    <button onclick="afficher('r6')">Voir la réponse</button>
+    <p class="answer" id="r6">Réponse : ~.</p>
+  </div>
+</section>
+
+<section>
+  <h2>13. Évaluation pratique</h2>
+
+  <p>Réalise les tâches suivantes sans regarder les solutions :</p>
+
+  <ol>
+    <li>Affiche ton emplacement actuel.</li>
+    <li>Affiche les fichiers et dossiers présents.</li>
+    <li>Crée un dossier appelé Exercice04.</li>
+    <li>Entre dans ce dossier.</li>
+    <li>Crée trois dossiers : Travail, Images et Archives.</li>
+    <li>Entre dans Travail.</li>
+    <li>Affiche ton emplacement actuel.</li>
+    <li>Reviens dans ton dossier personnel.</li>
+  </ol>
+
+  <h3>Correction possible :</h3>
+  <button onclick="afficher('correction')">Afficher la correction</button>
+
+  <div class="answer" id="correction">
+    <pre>
+pwd
+ls
+mkdir Exercice04
+cd Exercice04
+mkdir Travail Images Archives
+cd Travail
+pwd
+cd ~
+    </pre>
+  </div>
+</section>
+
+<section>
+  <h2>14. Résumé du cours</h2>
+
+  <ul>
+    <li><code>pwd</code> : afficher son emplacement actuel.</li>
+    <li><code>ls</code> : afficher le contenu d'un dossier.</li>
+    <li><code>ls -l</code> : afficher les détails.</li>
+    <li><code>ls -a</code> : afficher les fichiers cachés.</li>
+    <li><code>cd nom</code> : entrer dans un dossier.</li>
+    <li><code>cd ..</code> : revenir au dossier parent.</li>
+    <li><code>cd ~</code> : revenir au dossier personnel.</li>
+    <li><code>mkdir</code> : créer un dossier.</li>
+    <li><code>mkdir -p</code> : créer une arborescence.</li>
+  </ul>
+
+  <div class="note">
+    <strong>Conseil :</strong> entraîne-toi régulièrement.
+    La navigation dans les dossiers est une compétence fondamentale
+    pour utiliser Linux, programmer et travailler dans Termux.
+  </div>
+</section>
+
+<a class="back" href="index.html">← Retour aux 10 cours du Niveau 1</a>
+<a class="back" href="../../../espace-etudiant.html">Retour à l'espace étudiant</a>
+
+<footer>
+  <p>TERMUX ACADEMY — Apprendre, pratiquer, progresser.</p>
+  <p>Cours 04 — Niveau 1 : Débutant</p>
+</footer>
+
+<script>
+function afficher(id) {
+  const element = document.getElementById(id);
+
+  if (element.style.display === "block") {
+    element.style.display = "none";
+  } else {
+    element.style.display = "block";
+  }
+}
+</script>
+
+</body>
+  </html>
+  
