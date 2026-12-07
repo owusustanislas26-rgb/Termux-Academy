@@ -161,7 +161,9 @@ button:hover, .course a:hover {
   <div class="course">
     <h3>Cours 04 : Naviguer dans les dossiers et fichiers</h3>
     <p>Se déplacer facilement dans l'environnement Termux.</p>
-    <span class="locked" id="statut4">Verrouillé</span>
+    <span class="locked" id="statut4">Verrouillé — Termine le cours 03</span>
+    <a href="cours-04.html" id="lien4" hidden>Ouvrir le cours</a>
+    <button id="terminer4" hidden>Marquer comme terminé</button>
   </div>
 
   <div class="course">
@@ -262,8 +264,8 @@ function actualiser() {
     });
   }
 
-  // Gestion des trois premiers cours
-  for (let n = 1; n <= 3; n++) {
+  // Gestion des quatre premiers cours
+  for (let n = 1; n <= 4; n++) {
     const bouton = document.getElementById("terminer" + n);
 
     bouton.textContent = termines.includes(n)
@@ -283,8 +285,8 @@ function actualiser() {
     }
   }
 
-  // Gestion des cours 04 à 10
-  for (let n = 4; n <= 10; n++) {
+  // Gestion des cours 05 à 10
+  for (let n = 5; n <= 10; n++) {
     const statut = document.getElementById("statut" + n);
 
     if (termines.includes(n - 1)) {
@@ -316,7 +318,7 @@ function gererCours(numero) {
   actualiser();
 }
 
-for (let n = 1; n <= 3; n++) {
+for (let n = 1; n <= 4; n++) {
   document.getElementById("terminer" + n).addEventListener(
     "click",
     () => gererCours(n)
